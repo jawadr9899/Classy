@@ -1,0 +1,99 @@
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 Inter,system-ui,sans-serif;color:#000;background:#fff}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1{font-size:32px;font-weight:600;letter-spacing:-.02em;margin:0 0 6px}
+.sub,.meta,.code{opacity:.62}
+.sub{margin:0}
+.meta,.code{font-size:13px}
+.main{max-width:1080px;margin:0 auto;padding:40px 24px 64px}
+
+/* water-drop button: transparent + black border, black fills from the centre on hover */
+.fx{position:relative;overflow:hidden;isolation:isolate;border:1.5px solid #000;color:#000;transition:color .45s cubic-bezier(.22,1,.36,1)}
+.fx::before{content:"";position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1;border-radius:50%;background:#000;transform:translate(-50%,-50%) scale(0);transition:transform .6s cubic-bezier(.22,1,.36,1);z-index:-1}
+.fx:hover,.fx:focus-visible{color:#fff;outline:0}
+.fx:hover::before,.fx:focus-visible::before{transform:translate(-50%,-50%) scale(1)}
+.fx:disabled{pointer-events:none}
+@media (prefers-reduced-motion:reduce){.fx,.fx::before{transition:none}.spin svg{animation:none!important}}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border-radius:999px}
+
+/* floating top bar */
+.top{position:sticky;top:16px;z-index:5;display:flex;align-items:center;gap:4px;width:calc(100% - 48px);max-width:1032px;height:64px;margin:20px auto 0;padding:0 10px 0 28px;border-radius:999px;background:#000;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.2);
+display: flex;justify-content: space-between;}
+.brand{font-weight:600;font-size:20px;letter-spacing:-.01em;margin-right:auto}
+.nav{display:flex;gap:4px}
+.nav a{display:flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;color:#fff;transition:background .3s}
+.nav a:hover{background:rgba(255,255,255,.16)}
+.nav a.on{background:#fff;color:#000;font-weight:600}
+.note{font-size:13px;opacity:.7;margin:0 8px}
+.icon{width:44px;height:44px;margin-left:4px;border-radius:50%;display:grid;place-items:center;font-weight:600}
+.top .fx{border-color:#fff;color:#fff}
+.top .fx::before{background:#fff}
+.top .fx:hover,.top .fx:focus-visible{color:#000}
+.spin svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* courses */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;margin-top:32px}
+.card{display:flex;flex-direction:column;align-items:flex-start;min-height:164px;border-radius:16px;padding:22px;text-align:left}
+.cn{font-size:18px;font-weight:600;margin:4px 0 6px}
+.new{margin-top:auto;padding-top:20px;font-size:13px;font-weight:600}
+
+/* materials + file rows */
+.back{opacity:.62;margin-bottom:18px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px}
+details{border-bottom:1px solid rgba(0,0,0,.14)}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:18px 4px;font-weight:600;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}
+details[open]>summary::before{transform:rotate(45deg)}
+summary .meta{margin-left:auto;font-weight:400}
+.row{display:flex;align-items:center;gap:16px;padding:10px 4px 10px 28px;border-top:1px solid rgba(0,0,0,.1)}
+.rt{flex:1}
+.dl{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+
+/* search */
+.narrow{max-width:720px;margin:0 auto;text-align:center}
+.narrow .row{text-align:left;padding-left:4px}
+.search{display:flex;align-items:center;height:48px;border:1.5px solid #000;border-radius:999px;padding:0 20px}
+.search:focus-within{outline:2px solid #000;outline-offset:2px}
+.search input{flex:1;border:0;outline:0;font:inherit;background:none}
+.search.big{height:60px;margin:28px 0 24px}
+
+/* status + login */
+.center{display:grid;place-items:center;min-height:60vh;font-size:18px;opacity:.7}
+.login{min-height:100vh;display:grid;place-items:center}
+.login form{display:grid;gap:16px;width:min(400px,90vw);border:1.5px solid #000;border-radius:24px;padding:36px}
+.login .brand{font-size:28px;margin:0}
+.login .pill{width:100%}
+.err{margin:0;min-height:1.4em;font-size:13px;font-weight:600}
+
+/* links look like plain text unless a class says otherwise */
+a{color:inherit;text-decoration:none}
+.back{display:inline-block}
+
+
+/* The class page fills the window, so only the two file lists scroll.
+   188px = everything above the page (top bar + spacing) plus the bottom gap. Adjust it if your layout differs. */
+.class-page{display:flex;flex-direction:column;height:calc(100vh - 188px);min-height:420px}
+
+.search.class-search{width:100%;max-width:640px;margin:16px auto 24px;flex:none}
+
+.columns{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:40px}
+.columns section{display:flex;flex-direction:column;min-height:0}
+.columns h2{font-size:20px;font-weight:600;margin:0 0 4px}
+
+/* One scrolling list. The scrollbar is hidden, and files fade out smoothly at the top and bottom. */
+.scroll{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:32px 0;                       /* the first and last file rest clear of the fade */
+  scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 32px,#000 calc(100% - 32px),transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 32px,#000 calc(100% - 32px),transparent);
+}
+.scroll::-webkit-scrollbar{display:none}
+
+@media (max-width:800px){
+  .class-page{height:auto}
+  .columns{grid-template-columns:1fr;grid-template-rows:none}
+  .scroll{max-height:60vh}
+}

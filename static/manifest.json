@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Classy",
+  "version": "1.0.1",
+  "description": "Your Google Classroom files, calm and in one place.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Open Classy",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "@classy",
+      "data_collection_permissions": {
+        "required": ["authenticationInfo"]
+      },
+      "strict_min_version": "140.0"
+    }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["identity", "storage", "downloads"],
+  "host_permissions": [
+    "https://classroom.googleapis.com/*",
+    "https://www.googleapis.com/*",
+    "https://accounts.google.com/*"
+  ]
+}
