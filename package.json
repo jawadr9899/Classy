@@ -28,9 +28,10 @@
     "zip:firefox": "wxt zip -b firefox",
     "postinstall": "wxt prepare",
     "build": "vite build && wxt build",
+    "build:chrome": "vite build && wxt build -b chrome",
     "dev": "vite build && wxt",
     "build:all": "bun run build:chrome && bun run build:firefox",
-    "zip:all": "wxt zip && wxt zip -b firefox"
+    "zip:all": "wxt zip && wxt zip -b chrome"
   },
   "imports": {
     "#lib/*": "./src/lib/*"
