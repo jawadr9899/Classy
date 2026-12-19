@@ -1,0 +1,154 @@
+{
+  ".svelte-kit/generated/build/env/config.js": {
+    "file": "env.js",
+    "name": "env",
+    "src": ".svelte-kit/generated/build/env/config.js",
+    "isEntry": true
+  },
+  "_AuthService.js": {
+    "file": "chunks/AuthService.js",
+    "name": "AuthService"
+  },
+  "_app.svelte.js": {
+    "file": "chunks/app.svelte.js",
+    "name": "app.svelte",
+    "imports": [
+      "_server.js",
+      "_AuthService.js"
+    ]
+  },
+  "_downloads.svelte.js": {
+    "file": "chunks/downloads.svelte.js",
+    "name": "downloads.svelte",
+    "imports": [
+      "_server.js",
+      "_AuthService.js"
+    ]
+  },
+  "_format.js": {
+    "file": "chunks/format.js",
+    "name": "format",
+    "imports": [
+      "_server.js",
+      "_downloads.svelte.js"
+    ]
+  },
+  "_functions.js": {
+    "file": "chunks/functions.js",
+    "name": "functions",
+    "imports": [
+      "_internal.js"
+    ]
+  },
+  "_internal.js": {
+    "file": "chunks/internal.js",
+    "name": "internal"
+  },
+  "_server.js": {
+    "file": "chunks/server.js",
+    "name": "server"
+  },
+  "_state.js": {
+    "file": "chunks/state.js",
+    "name": "state",
+    "imports": [
+      "_server.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js": {
+    "file": "remote-entry.js",
+    "name": "remote-entry",
+    "src": "node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js",
+    "isEntry": true,
+    "imports": [
+      "_internal.js",
+      "_functions.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/components/error.svelte": {
+    "file": "entries/fallbacks/error.svelte.js",
+    "name": "entries/fallbacks/error.svelte",
+    "src": "node_modules/@sveltejs/kit/src/runtime/components/error.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_state.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/server/index.js": {
+    "file": "index.js",
+    "name": "index",
+    "src": "node_modules/@sveltejs/kit/src/runtime/server/index.js",
+    "isEntry": true,
+    "imports": [
+      "_internal.js"
+    ],
+    "dynamicImports": [
+      "node_modules/@sveltejs/kit/src/runtime/server/instance.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/server/instance.js": {
+    "file": "chunks/instance.js",
+    "name": "instance",
+    "src": "node_modules/@sveltejs/kit/src/runtime/server/instance.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_functions.js",
+      "_internal.js",
+      ".svelte-kit/generated/build/env/config.js",
+      "_server.js"
+    ]
+  },
+  "src/routes/+layout.svelte": {
+    "file": "entries/pages/_layout.svelte.js",
+    "name": "entries/pages/_layout.svelte",
+    "src": "src/routes/+layout.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_state.js",
+      "_app.svelte.js",
+      "_downloads.svelte.js"
+    ],
+    "css": [
+      "app/immutable/assets/_layout.CZKykQcD.css"
+    ]
+  },
+  "src/routes/+page.svelte": {
+    "file": "entries/pages/_page.svelte.js",
+    "name": "entries/pages/_page.svelte",
+    "src": "src/routes/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_app.svelte.js"
+    ]
+  },
+  "src/routes/class/[id]/+page.svelte": {
+    "file": "entries/pages/class/_id_/_page.svelte.js",
+    "name": "entries/pages/class/_id_/_page.svelte",
+    "src": "src/routes/class/[id]/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_state.js",
+      "_format.js",
+      "_app.svelte.js",
+      "_downloads.svelte.js"
+    ],
+    "css": [
+      "app/immutable/assets/_page.BOCoir3Z.css"
+    ]
+  },
+  "src/routes/downloads/+page.svelte": {
+    "file": "entries/pages/downloads/_page.svelte.js",
+    "name": "entries/pages/downloads/_page.svelte",
+    "src": "src/routes/downloads/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_format.js",
+      "_downloads.svelte.js"
+    ]
+  }
+}
