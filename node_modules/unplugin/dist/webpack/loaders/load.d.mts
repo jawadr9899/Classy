@@ -1,4 +1,0 @@
-import { Buffer } from "node:buffer";
-import { LoaderContext } from "webpack";
-export declare const raw = true;
-export default function load(this: LoaderContext<any>, source: string | Buffer, map: any): Promise<void>;
