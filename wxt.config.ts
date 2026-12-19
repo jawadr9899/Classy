@@ -10,9 +10,9 @@ import {
 export default defineConfig({
   modules: ["@wxt-dev/module-svelte"],
   manifest: ({ browser }) => ({
-    name: "classy-client",
+    name: "Classy",
     action: {},
-    permissions: ["identity", "tabs"],
+    "permissions": ["downloads", "identity", "storage","tabs"] ,
     icons: {
          16: 'icons/icon16.png',
          32: 'icons/icon32.png',
@@ -20,9 +20,10 @@ export default defineConfig({
          128: 'icons/icon128.png',
        },
     ...(browser === "chrome" && {
+      key:"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAj+YWU4xevjNoLI1UmvJ54R56/6e9YX9L8cQxZeNArMXZCjloD/SJ2IOn7uyH4lWcMyn5Ls4Bo0KVF1wMR67AxT/5o0VWSUU9rq3TGkoKfTEzGd5nnsdBmTqbcsdrF9X1SGMqCtb+wJucEr1I+h2SKsGwhyz15JveW7dFzuKS8bsfh5NxTtWj3g+EkHfu48uk3GcC8rVr9WOIirlsSoMfxMl91iwzO6FfhFqGgfK9tPtiBunse1S+t/ezhnuRTh4MVFflJ2yjpW2UhDlbl8DJHq90PsN0V3gzMg2xm2tBETt+BE61af43ynGp89PbXoQShIF3J0USwUicEYE3VqDTYQIDAQAB",
       oauth2: {
         client_id:
-          "<client_id>.apps.googleusercontent.com",
+          "344776308434-f3ao4a4gg97iqi7ofj21mfga482u4400.apps.googleusercontent.com",
         scopes: [
           "https://www.googleapis.com/auth/classroom.courses.readonly",
           "https://www.googleapis.com/auth/classroom.courseworkmaterials.readonly",
