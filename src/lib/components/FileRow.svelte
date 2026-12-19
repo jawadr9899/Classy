@@ -6,11 +6,12 @@
   let busy = $state(false);
 
   async function start() {
+    console.log(`FILE: downloading started! ${title}`);
     busy = true;
     try {
       await Promise.all([onDownload?.(), new Promise((done) => setTimeout(done, 500))]);
     } finally {
-      busy = false; 
+      busy = false;
     }
   }
 </script>
@@ -25,6 +26,6 @@
       <button class="dl fx" class:spin={busy} disabled={busy} onclick={start} aria-label="Download {title}">
         <Icon name={busy ? "refresh" : "download"} />
       </button>
-      
+
   {/if}
 </div>

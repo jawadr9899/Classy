@@ -3,7 +3,7 @@ import { load, remove, save } from "../storage";
 
 export class AuthError extends Error {}
 
-const WEB_CLIENT_ID = "<your_web_client_id>";
+const WEB_CLIENT_ID = "344776308434-f3ao4a4gg97iqi7ofj21mfga482u4400.apps.googleusercontent.com";
 
 interface SavedLogin {
   email: string;
